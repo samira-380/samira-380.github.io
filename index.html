@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samira Yıldız – Computer Engineering Student</title>
+<meta name="description" content="Portfolio of Samira Yıldız, a fourth-year Computer Engineering student working on web applications, machine learning and NLP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F6F6FB; --ink:#1B1B2F; --muted:#5E5E78; --line:#DCDCEC;
+  --accent:#5B5BD6; --accent-ink:#FFFFFF; --tint:#E9E9FA;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#14141F; --ink:#ECECF7; --muted:#A3A3BC; --line:#2C2C42; --accent:#8F8FF0; --accent-ink:#14141F; --tint:#222238; color-scheme:dark;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:1.0625rem;line-height:1.6}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:60rem;margin:0 auto;padding:0 1.5rem}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 15rem;gap:3rem;align-items:center;padding:5rem 0 4rem}
+.hero h1{font-size:clamp(3rem,9vw,5.75rem);font-weight:800;letter-spacing:-.04em}
+.hero p{max-width:34rem;margin:1.5rem 0 0;font-size:1.2rem;color:var(--muted)}
+.hero p strong{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.btn{display:inline-block;padding:.7rem 1.25rem;border-radius:.6rem;border:1.5px solid var(--accent);font-weight:600;text-decoration:none}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn:hover{background:var(--tint)}
+.btn.primary:hover{filter:brightness(1.08);background:var(--accent)}
+.photo{position:relative;justify-self:end;width:15rem;height:15rem}
+.photo::before{content:"";position:absolute;inset:.9rem -.9rem -.9rem .9rem;background:var(--accent);border-radius:1.25rem}
+.photo img{position:relative;width:100%;height:100%;object-fit:cover;border-radius:1.25rem;display:block}
+
+/* sections */
+section{padding:3.5rem 0;border-top:1px solid var(--line)}
+section>.wrap>h2{font-size:2rem;font-weight:800;letter-spacing:-.025em;margin-bottom:1.75rem}
+
+/* projects */
+.projects{border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:.25rem 1.5rem;align-items:center;padding:1.2rem 0}
+summary::-webkit-details-marker{display:none}
+summary h3{font-size:1.35rem;font-weight:500;letter-spacing:-.01em}
+summary .tech{grid-column:1;color:var(--muted);font-size:.95rem}
+summary::after{content:"";grid-column:2;grid-row:1/3;width:.7rem;height:.7rem;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:rotate(-135deg)}
+summary:hover h3{color:var(--accent)}
+.body{padding:0 0 1.5rem;max-width:42rem}
+.body p{margin:0 0 .9rem}
+.body .meta{color:var(--muted);font-size:.95rem}
+.body a{color:var(--accent);font-weight:600}
+
+/* skills + contact */
+dl{display:grid;grid-template-columns:9rem 1fr;gap:.9rem 1.5rem;margin:0}
+dt{font-weight:600}
+dd{margin:0;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:.75rem}
+footer{padding:2rem 0 3rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+
+@media (max-width:720px){
+  .hero{grid-template-columns:1fr;padding:3rem 0 3rem;gap:2.5rem}
+  .photo{justify-self:start;width:11rem;height:11rem;order:-1}
+  dl{grid-template-columns:1fr;gap:.15rem}
+  dd{margin-bottom:.9rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}summary::after{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="wrap hero">
+  <div>
+    <h1>Samira Yıldız</h1>
+    <p>Fourth-year <strong>Computer Engineering</strong> student at Istanbul Kültür University. I build web applications and machine learning systems, with a growing interest in NLP and data science. I’m looking for an internship in Istanbul.</p>
+    <div class="cta">
+      <a class="btn primary" href="#projects">See my projects</a>
+      <!-- EDIT: put your CV PDF in the same folder and keep this file name -->
+      <a class="btn" href="Samira_Yildiz_CV.pdf">Download CV</a>
+      <a class="btn" href="#contact">Contact</a>
+    </div>
+  </div>
+  <div class="photo"><img src="photo.jpg" alt="Portrait of Samira Yıldız" width="400" height="400"></div>
+</header>
+
+<main>
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <div class="projects">
+
+      <details open>
+        <summary>
+          <h3>Student dropout prediction with explainable AI</h3>
+          <span class="tech">Python, pandas, scikit-learn, XGBoost, SHAP</span>
+        </summary>
+        <div class="body">
+          <p>A system that flags university students at risk of dropping out early. It combines student performance and demographic data from Kaggle with Turkey’s macroeconomic indicators to estimate semester-based dropout probabilities.</p>
+          <p>I trained and compared Random Forest and XGBoost models, and used SHAP to show which factors drive each prediction, so advisors can see why a student is flagged and act early.</p>
+          <p class="meta">Machine Learning &amp; Explainable AI course project.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <h3>Expense tracker (full-stack)</h3>
+          <span class="tech">React, Vite, Tailwind CSS, Chart.js, Node.js, Express, MongoDB</span>
+        </summary>
+        <div class="body">
+          <p>A personal income and expense app. The REST API handles transactions and categories with validation, pagination, and MongoDB aggregation for totals and per-category spending. Categories carry budget limits, and the dashboard warns when one is exceeded.</p>
+          <p>The React interface has a transaction form, filters, pie and line charts, CSV export, and optimistic updates that roll back if a request fails.</p>
+          <p><a href="https://github.com/samira-380/expense-tracker">View on GitHub</a></p>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <h3>1-bit vs. 2-bit LSB image steganography</h3>
+          <span class="tech">Python, NumPy, OpenCV, scikit-image, Gradio · team of 3</span>
+        </summary>
+        <div class="body">
+          <p>Done with two teammates for an Image Processing course. We built an encoder and decoder that hides text in image pixels, plus a Gradio app for trying it out.</p>
+          <p>On 32 images we compared capacity and distortion (PSNR, SSIM). Every message was recovered exactly without processing, but only 19 of 232 cases survived JPEG compression, resizing, screenshots, noise and filtering. Visual similarity does not mean robustness.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <h3>Controlled feature release and rollback</h3>
+          <span class="tech">Software architecture, Python, SQLite, Server-Sent Events · team of 4</span>
+        </summary>
+        <div class="body">
+          <p>An architecture project for releasing configuration to clients in stages and rolling back safely. The central question: when a client is offline during a rollback, what should the status show? Our answer keeps “published” and “applied by the client” as separate states.</p>
+          <p>We compared client pull with server push, documented four architecture views and five decision records, and tested failure cases on a prototype: offline clients, lost notifications, rejected versions, and a control-plane outage.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <h3>Airline reservation system</h3>
+          <span class="tech">ASP.NET MVC, C#, Entity Framework, SQL Server, JavaScript</span>
+        </summary>
+        <div class="body">
+          <p>A booking site with flight search for one-way and round trips, passenger details, an interactive seat map with dynamic pricing, ticket confirmation with a PNR code, online check-in, and an admin panel for flights.</p>
+          <p><a href="https://github.com/samira-380/Canopus-Airlines-Airport-Reservation-System-for-Web">View on GitHub</a></p>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <h3>Travel log database</h3>
+          <span class="tech">SQL Server (T-SQL), ER modeling, normalization · team of 2</span>
+        </summary>
+        <div class="body">
+          <p>A relational database for recording trips, with tables for users, trips, locations, visits, expenses and comments. I modeled it with an EER diagram, mapped it to a schema with keys and constraints, added triggers, and normalized it from unnormalized form to 3NF.</p>
+          <p><a href="https://github.com/samira-380/Travel-Log-Database-System">View on GitHub</a></p>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <h3>Turkish text analysis and visualization</h3>
+          <span class="tech">Python, pandas, NumPy, Matplotlib, Seaborn, WordCloud</span>
+        </summary>
+        <div class="body">
+          <p>Cleaning, tokenizing and analyzing Turkish comments: regex-based cleaning, stop-word removal, word frequencies, comment-length statistics, and charts including a word cloud.</p>
+          <p><a href="https://github.com/samira-380/NLP-Natural-Language-Processing-">View on GitHub</a></p>
+        </div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <dl>
+      <dt>Languages</dt><dd>Python, JavaScript, C#, SQL, HTML, CSS</dd>
+      <dt>Web</dt><dd>React, Node.js, Express, ASP.NET MVC, Tailwind CSS, REST APIs</dd>
+      <dt>Data &amp; ML</dt><dd>pandas, NumPy, scikit-learn, XGBoost, SHAP, OpenCV, Matplotlib</dd>
+      <dt>Databases</dt><dd>MongoDB, SQL Server, SQLite</dd>
+      <dt>Tools</dt><dd>Git, GitHub, Excel</dd>
+      <dt>Languages spoken</dt><dd>English (advanced), Turkish (native)</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p style="max-width:34rem;margin:0 0 1.5rem;color:var(--muted)">I’m based in Istanbul and open to internships. The quickest way to reach me is email.</p>
+    <div class="links">
+      <a class="btn primary" href="mailto:ysamira823@gmail.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/samira-y%C4%B1ld%C4%B1z/">LinkedIn</a>
+      <a class="btn" href="https://github.com/samira-380">GitHub</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Samira Yıldız</div>
+</footer>
+
+</body>
+</html>
